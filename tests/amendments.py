@@ -41,12 +41,14 @@ with sync_playwright() as p:
     print('bank with bell-ringing tradition:', bk.strip('| '))
     if '30:00' not in bk and '29:5' not in bk: bad.append('a14')
     # faster ringing: the bank fills 2 s per ring at a full meter instead of 1
-    def banked(am):
-        c, pg, e = page(b, am)
+    def banked(am, date='2026-11-25T15:00:00'):
+        c, pg, e = page(b, am, date)
         for _ in range(60): pg.keyboard.press(' '); pg.wait_for_timeout(110)
         v = pg.evaluate("__dbg.S.bank"); c.close(); return v
     b0, b2 = banked([]), banked(['a15']); print('bank after 60 rings:', b0, '| with faster ringing:', b2)
     if not (b0 > 0 and b2 >= 1.7 * b0): bad.append('a15 bank')
+    bs = banked([], '2026-11-29T15:00:00'); print('bank after 60 rings on a Sunday (nedeljska maša):', bs)
+    if not bs >= 1.7 * b0: bad.append('sunday bank')
     # offers: three, never one already adopted; and with all 20 adopted, none
     c, pg, e = page(b, ['a%d' % i for i in range(1, 18)], n=150, life=1e15, all=1e15, sit=1e12, votes=0)
     offered = set()

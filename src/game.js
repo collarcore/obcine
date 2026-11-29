@@ -85,7 +85,7 @@ const EV=[{id:'pust',sl:'Pust',en:'Carnival',from:[2,1],to:[2,29],dsl:'kurent pr
  {id:'bozic',sl:'Božič in novo leto',en:'Christmas and New Year',from:[12,20],to:[1,6],dsl:'klik ×2',den:'clicks ×2',click:2}];
 /* the week in a Slovenian village: one bonus per day, so every player meets them all */
 const WEEK=[
- {id:'d0',sl:'Nedeljska maša',en:'Sunday mass',dsl:'klik ×3, zvonjenje se polni 2× hitreje',den:'clicks ×3, the ringing meter fills twice as fast',click:3,fill:2},
+ {id:'d0',sl:'Nedeljska maša',en:'Sunday mass',dsl:'klik ×3, zvonjenje in zaloga se polnita 2× hitreje',den:'clicks ×3, the ringing meter and its bank fill twice as fast',click:3,fill:2},
  {id:'d1',sl:'Tržni dan',en:'Market day',dsl:'njive, kozolci in čebelnjaki ×3',den:'fields, hayracks and apiaries ×3',gm:{0:3,1:3,2:3}},
  {id:'d2',sl:'Obrtni dan',en:'Crafts day',dsl:'žage in rudniki ×2',den:'sawmills and mines ×2',gm:{5:2,6:2}},
  {id:'d3',sl:'Delavnik',en:'Shift day',dsl:'tovarne, pristanišča in elektrarne ×2',den:'factories, ports and power plants ×2',gm:{9:2,10:2,11:2}},
@@ -468,7 +468,8 @@ function noonCheck(){const d=new Date(window.__date||Date.now());if(d.getHours()
 const RATE=10;const paidT=[];let lastSoft=0,cappedT=-1e9;
 function ring(){noonCheck();if(new Date(window.__date||Date.now()).getHours()<4)nightRang=true;const now=performance.now();while(paidT.length&&now-paidT[0]>=1000)paidT.shift();
  swing=6;pslot=(pslot+1)%6;if(paidT.length>=RATE){/* over the limit: a quiet tick at most every 0.15 s, nothing else */cappedT=now;if(now-lastSoft>150){lastSoft=now;bellSound(true)}return}paidT.push(now);lastRingT=Date.now();
- meter=Math.min(1,meter+FILL*evFill()*(am('a15')?2:1));if(meter>=1){S.bank=Math.min(bankMax(),(S.bank||0)+(am('a15')?2:1));lastBankT=now;if(S.bank>=bankMax())bankFull=true}const v=clickVal();earn(v);S.clicks++;if(S.clicks>=1991&&!S.ach.includes('sam'))secret('sam',fanfare);
+ /* whatever speeds up the meter (Sunday, Hitrejše zvonjenje, Sejemski dnevi on a Sunday) fills the bank at the same rate */
+ const fm=evFill()*(am('a15')?2:1);meter=Math.min(1,meter+FILL*fm);if(meter>=1){S.bank=Math.min(bankMax(),(S.bank||0)+fm);lastBankT=now;if(S.bank>=bankMax())bankFull=true}const v=clickVal();earn(v);S.clicks++;if(S.clicks>=1991&&!S.ach.includes('sam'))secret('sam',fanfare);
  parts.push({t:'+'+fmt(v,1),x:pslot%2?.75:.25,age:0,y0:6+Math.floor(pslot/2)});if(parts.length>8)parts.shift();bellSound()}
 const kurLm=LM.find(l=>l.kind==='kur');
 function catchKurent(){if(!kurPos)return;kurPos=null;kurGone=0;S.kur++;const lx=has(kurLm.id)?KC.ptujLong:1;const r=Math.random();
