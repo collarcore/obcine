@@ -582,7 +582,7 @@ function certRows(){return [[tr('čas te igre','this run'),dur((S.won-S.t0)/1000
  [tr('zvonjenj','bell rings'),num(S.clicks)],[tr('ujetih kurentov','Kurents caught'),num(S.kur)],[tr('referendumov','referendums'),String(S.refs)],
  [tr('skrivnosti','secrets'),secFound()+'/'+SECRET.size],...(S.osel?[[tr('žig','stamp'),tr('PONAREDEK','COUNTERFEIT')]]:[])]}
 function shareText(){return tr('Občine: vseh 212 v ','Občine: all 212 in ')+dur((S.won-S.t0)/1000)+' · '+num(S.clicks)+tr(' zvonjenj',' rings')+' · '+S.kur+tr(' kurentov',' Kurents')+' · '+
- tr('referendumov ','referendums ')+S.refs+' · '+tr('skrivnosti ','secrets ')+secFound()+'/'+SECRET.size+(S.osel?tr(' · PONAREDEK',' · COUNTERFEIT'):'')+'\nhttps://collarcore.github.io/improved-disco/'}
+ tr('referendumov ','referendums ')+S.refs+' · '+tr('skrivnosti ','secrets ')+secFound()+'/'+SECRET.size+(S.osel?tr(' · PONAREDEK',' · COUNTERFEIT'):'')+'\nhttps://collarcore.github.io/obcine/'}
 function ipsAfterUnlock(){const o=O[S.n];const rc=regCount();const done=rc[o.r]+1===RN[o.r];return (1+(pop()+o.p)/PDIV)/popMult()*(done?REGB():1)}
 function pNext(w){const iw=w-4;const ls=[];const T=tr('NASLEDNJA OBČINA','NEXT MUNICIPALITY');
  if(S.n>=O.length){BRAVO.forEach(l=>ls.push(H(' '.repeat(Math.max(0,Math.floor((iw-L(l))/2)))+l)));ls.push('');
@@ -951,7 +951,7 @@ if(S.osel)try{lsSet(OSEL,String(S.osel))}catch(e){}
 loadCheck();
 
 /* a word for whoever opens the console */
-try{console.log('%c          ^\n         /O\\\n        /SEL\\\n      =========\n\n'+tr('Živjo, goljuf. Kapa te že čaka.','Hello, cheater. The cap is waiting for you.')+'\n'+tr('Vsa koda je na github.com/collarcore/improved-disco, če te zanima, kako deluje.','All the code is at github.com/collarcore/improved-disco if you want to see how it works.'),'font-family:monospace')}catch(e){}
+try{console.log('%c          ^\n         /O\\\n        /SEL\\\n      =========\n\n'+tr('Živjo, goljuf. Kapa te že čaka.','Hello, cheater. The cap is waiting for you.')+'\n'+tr('Vsa koda je na github.com/collarcore/obcine, če te zanima, kako deluje.','All the code is at github.com/collarcore/obcine if you want to see how it works.'),'font-family:monospace')}catch(e){}
 
 /* ================= DRAGON ================= */
 /* now and then the Dragon Bridge dragon flies across the header, through whatever empty space there is. Catching it

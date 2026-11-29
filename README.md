@@ -12,7 +12,7 @@ Ring the church bell, build an economy, and unlock every občina from the
 smallest (Osilnica, 326 people) to the largest (Ljubljana, ~303,000).
 Black and white, one font, one character grid. Slovenian and English.
 
-**Play:** https://collarcore.github.io/improved-disco/
+**Play:** https://collarcore.github.io/obcine/
 
 ![The game mid-run](docs/screenshot.png)
 
